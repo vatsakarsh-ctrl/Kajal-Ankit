@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kajal &amp; Ankit — Wedding Invitation</title>
+
+  <!-- WhatsApp / Social Link Preview (Open Graph) -->
+  <meta property="og:title" content="Kajal & Ankit — Wedding Invitation" />
+  <meta property="og:description" content="Join us on Sunday, January 24, 2027 at Veena Palace Beena Vivah, Begusarai! Watch the invite, get directions, and RSVP." />
+  <meta property="og:image" content="cover.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --surface: #ffffff;
+      --primary: #7c5330;
+      --primary-dark: #5e3d21;
+      --text: #241e1a;
+      --muted: #6e635b;
+      --border: #e8dfd5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 48px;
+      min-height: 100vh;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 45px rgba(36, 30, 26, 0.08);
+      overflow: hidden;
+    }
+
+    .cover-banner {
+      width: 100%;
+      display: block;
+      max-height: 360px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-header {
+      text-align: center;
+      padding: 24px 20px 16px;
+    }
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .video-box {
+      position: relative;
+      width: 92%;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f0f0f;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+    }
+    video {
+      width: 100%;
+      display: block;
+      max-height: 68vh;
+      object-fit: cover;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 18px 22px 6px;
+      text-align: center;
+    }
+    .time-box {
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .time-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .event-info {
+      text-align: center;
+      padding: 16px 24px 8px;
+    }
+    .event-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .event-venue {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .actions {
+      padding: 16px 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: #faf7f2;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    .rsvp-panel {
+      display: none;
+      background: #faf7f2;
+      border-top: 1px solid var(--border);
+      padding: 22px;
+      animation: fadeIn 0.25s ease;
+    }
+    .rsvp-panel.open { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .rsvp-panel h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .rsvp-success {
+      display: none;
+      text-align: center;
+      padding: 16px 8px;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <!-- Cover Image -->
+    <img src="cover.png" alt="Kajal & Ankit Wedding Invitation Cover" class="cover-banner" onerror="this.style.display='none'" />
+
+    <div class="hero-header">
+      <p class="eyebrow">Wedding Invitation</p>
+      <h1 id="coupleTitle">Kajal &amp; Ankit</h1>
+    </div>
+
+    <!-- Video Invite -->
+    <div class="video-box">
+      <video id="inviteVideo" controls playsinline preload="metadata" poster="cover.png">
+        <source src="invite.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Live Countdown -->
+    <div class="countdown" id="countdown">
+      <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">Days</div></div>
+      <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">Hrs</div></div>
+      <div class="time-box"><div class="time-num" id="mins">00</div><div class="time-label">Mins</div></div>
+      <div class="time-box"><div class="time-num" id="secs">00</div><div class="time-label">Secs</div></div>
+    </div>
+
+    <!-- Date & Venue -->
+    <div class="event-info">
+      <p class="event-date" id="displayDate">Sunday, January 24, 2027</p>
+      <p class="event-venue" id="displayVenue">Veena Palace Beena Vivah, Singhaul Dih, Begusarai, Bihar 851134</p>
+    </div>
+
+    <!-- One-Tap Seamless Actions -->
+    <div class="actions">
+      <button type="button" id="toggleRsvpBtn" class="btn btn-primary">
+        💌 Confirm RSVP
+      </button>
+
+      <a id="mapsBtn" href="#" target="_blank" rel="noopener" class="btn btn-secondary">
+        📍 Open Venue in Google Maps
+      </a>
+
+      <button type="button" id="smartCalendarBtn" class="btn btn-secondary">
+        🗓️ Save to Phone Calendar
+      </button>
+    </div>
+
+    <!-- Inline RSVP Form -->
+    <section class="rsvp-panel" id="rsvpPanel">
+      <h2>Kindly Respond</h2>
+      <form id="rsvpForm">
+        <div class="field">
+          <label for="guestName">Full Name *</label>
+          <input type="text" id="guestName" name="name" placeholder="Enter your full name" required />
+        </div>
+        <div class="field">
+          <label for="attending">Will you join us? *</label>
+          <select id="attending" name="attending" required>
+            <option value="Joyfully Accepts">Joyfully Accepts</option>
+            <option value="Regretfully Declines">Regretfully Declines</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="guestsCount">Number of Guests</label>
+          <select id="guestsCount" name="guests">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5+">5+ Guests</option>
+          </select>
+        </div>
+        <button type="submit" id="submitBtn" class="btn btn-primary">Send RSVP</button>
+      </form>
+      <div class="rsvp-success" id="rsvpSuccess">
+        ✨ Thank you! Your RSVP has been recorded.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CONFIG = {
+      coupleNames: "Kajal & Ankit",
+      displayDate: "Sunday, January 24, 2027",
+      displayVenue: "Veena Palace Beena Vivah, Singhaul Dih, Begusarai, Bihar 851134",
+      countdownTarget: "2027-01-24T00:00:00",
+      eventTitle: "Kajal & Ankit's Wedding",
+      startDateAllDay: "20270124",
+      endDateAllDay: "20270125",
+      venueAddress: "Veena Palace Beena Vivah, Singhaul Dih, Begusarai, Bihar 851134",
+      googleMapsUrl: "https://maps.app.goo.gl/26UGHQJaRhV4nf4z6?g_st=ac",
+      description: "We joyfully invite you to celebrate Kajal & Ankit's wedding at Veena Palace Beena Vivah! Venue Map: https://maps.app.goo.gl/26UGHQJaRhV4nf4z6?g_st=ac",
+      rsvpEndpointUrl: "" 
+    };
+
+    document.title = `${CONFIG.coupleNames} — Wedding Invitation`;
+    document.getElementById("coupleTitle").textContent = CONFIG.coupleNames;
+    document.getElementById("displayDate").textContent = CONFIG.displayDate;
+    document.getElementById("displayVenue").textContent = CONFIG.displayVenue;
+    document.getElementById("mapsBtn").href = CONFIG.googleMapsUrl;
+
+    // Live Countdown
+    const targetTime = new Date(CONFIG.countdownTarget).getTime();
+    setInterval(() => {
+      const diff = Math.max(0, targetTime - Date.now());
+      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }, 1000);
+
+    // Smart All-Day Calendar Handler (iOS/Mac vs Android/Web)
+    document.getElementById("smartCalendarBtn").addEventListener("click", () => {
+      const isApple = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+      if (isApple) {
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "BEGIN:VEVENT",
+          `DTSTART;VALUE=DATE:${CONFIG.startDateAllDay}`,
+          `DTEND;VALUE=DATE:${CONFIG.endDateAllDay}`,
+          `SUMMARY:${CONFIG.eventTitle}`,
+          `DESCRIPTION:${CONFIG.description}`,
+          `LOCATION:${CONFIG.venueAddress}`,
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "kajal-ankit-wedding.ics";
+        link.click();
+      } else {
+        const url = new URL("https://calendar.google.com/calendar/render");
+        url.searchParams.set("action", "TEMPLATE");
+        url.searchParams.set("text", CONFIG.eventTitle);
+        url.searchParams.set("dates", `${CONFIG.startDateAllDay}/${CONFIG.endDateAllDay}`);
+        url.searchParams.set("details", CONFIG.description);
+        url.searchParams.set("location", CONFIG.venueAddress);
+        window.open(url.toString(), "_blank");
+      }
+    });
+
+    // Inline RSVP Drawer & Submission
+    const rsvpPanel = document.getElementById("rsvpPanel");
+    document.getElementById("toggleRsvpBtn").addEventListener("click", () => {
+      rsvpPanel.classList.toggle("open");
+      if (rsvpPanel.classList.contains("open")) {
+        rsvpPanel.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.textContent = "Sending...";
+      btn.disabled = true;
+
+      const payload = {
+        name: document.getElementById("guestName").value,
+        attending: document.getElementById("attending").value,
+        guests: document.getElementById("guestsCount").value
+      };
+
+      try {
+        if (CONFIG.rsvpEndpointUrl) {
+          await fetch(CONFIG.rsvpEndpointUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      document.getElementById("rsvpForm").style.display = "none";
+      document.getElementById("rsvpSuccess").style.display = "block";
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+      }
+    });
+  </script>
+</body>
+</html>
