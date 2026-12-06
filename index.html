@@ -7,7 +7,7 @@
 
   <!-- WhatsApp / Social Link Preview (Open Graph) -->
   <meta property="og:title" content="Kajal & Ankit — Wedding Invitation" />
-  <meta property="og:description" content="Join us on Sunday, January 24, 2027 at Veena Palace Beena Vivah, Begusarai! Watch the invite, get directions, and RSVP." />
+  <meta property="og:description" content="Join us for Mehndi (Jan 22), Haldi (Jan 23), and Wedding (Jan 24, 2027) at Bikrampur &amp; Veena Palace Beena Vivah, Begusarai!" />
   <meta property="og:url" content="https://vatsakarsh-ctrl.github.io/Kajal-Ankit/" />
   <meta property="og:image" content="https://vatsakarsh-ctrl.github.io/Kajal-Ankit/cover.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -140,6 +140,50 @@
       line-height: 1.45;
     }
 
+    .ceremonies {
+      padding: 8px 22px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ceremony-card {
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      text-align: left;
+    }
+    .ceremony-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.15;
+    }
+    .ceremony-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+    .ceremony-venue {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .ceremony-link {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .ceremony-link:hover {
+      text-decoration: underline;
+    }
+
     .actions {
       padding: 16px 22px 26px;
       display: flex;
@@ -243,11 +287,23 @@
       <div class="time-box"><div class="time-num" id="secs">00</div><div class="time-label">Secs</div></div>
     </div>
 
-    <!-- Date & Venue -->
+    <!-- Date & Main Wedding Venue -->
     <div class="event-info">
       <p class="event-date" id="displayDate">Sunday, January 24, 2027</p>
       <p class="event-venue" id="displayVenue">Veena Palace Beena Vivah, Singhaul Dih, Begusarai, Bihar 851134</p>
     </div>
+
+    <!-- Separate Venue for Mehndi & Haldi -->
+    <section class="ceremonies" aria-label="Mehndi and Haldi Venue">
+      <div class="ceremony-card">
+        <div class="ceremony-title" id="haldiMehndiTitle">Mehndi &amp; Haldi</div>
+        <div class="ceremony-meta" id="haldiMehndiDate">Friday, January 22 (Mehndi) · Saturday, January 23, 2027 (Haldi)</div>
+        <p class="ceremony-venue" id="haldiMehndiVenue">Bikrampur</p>
+        <a id="haldiMehndiMapsBtn" href="https://goo.gl/maps/sgMSYDPLewXXmrk86?g_st=ac" target="_blank" rel="noopener" class="ceremony-link">
+          📍 Open Bikrampur Venue in Google Maps
+        </a>
+      </div>
+    </section>
 
     <!-- One-Tap Seamless Actions -->
     <div class="actions">
@@ -256,7 +312,7 @@
       </button>
 
       <a id="mapsBtn" href="#" target="_blank" rel="noopener" class="btn btn-secondary">
-        📍 Open Venue in Google Maps
+        📍 Open Wedding Venue in Google Maps
       </a>
 
       <button type="button" id="smartCalendarBtn" class="btn btn-secondary">
@@ -308,8 +364,15 @@
       endDateAllDay: "20270125",
       venueAddress: "Veena Palace Beena Vivah, Singhaul Dih, Begusarai, Bihar 851134",
       googleMapsUrl: "https://maps.app.goo.gl/26UGHQJaRhV4nf4z6?g_st=ac",
-      description: "We joyfully invite you to celebrate Kajal & Ankit's wedding at Veena Palace Beena Vivah! Venue Map: https://maps.app.goo.gl/26UGHQJaRhV4nf4z6?g_st=ac",
-      rsvpEndpointUrl: "" 
+
+      // Separate Mehndi & Haldi Venue Configuration
+      haldiMehndiTitle: "Mehndi & Haldi",
+      haldiMehndiDate: "Friday, January 22 (Mehndi) · Saturday, January 23, 2027 (Haldi)",
+      haldiMehndiVenue: "Bikrampur",
+      haldiMehndiMapsUrl: "https://goo.gl/maps/sgMSYDPLewXXmrk86?g_st=ac",
+
+      description: "We joyfully invite you to celebrate Kajal & Ankit's wedding! Mehndi (Jan 22) & Haldi (Jan 23) at Bikrampur (https://goo.gl/maps/sgMSYDPLewXXmrk86?g_st=ac); Wedding (Jan 24) at Veena Palace Beena Vivah (https://maps.app.goo.gl/26UGHQJaRhV4nf4z6?g_st=ac).",
+      rsvpEndpointUrl: ""
     };
 
     document.title = `${CONFIG.coupleNames} — Wedding Invitation`;
@@ -317,6 +380,11 @@
     document.getElementById("displayDate").textContent = CONFIG.displayDate;
     document.getElementById("displayVenue").textContent = CONFIG.displayVenue;
     document.getElementById("mapsBtn").href = CONFIG.googleMapsUrl;
+
+    document.getElementById("haldiMehndiTitle").textContent = CONFIG.haldiMehndiTitle;
+    document.getElementById("haldiMehndiDate").textContent = CONFIG.haldiMehndiDate;
+    document.getElementById("haldiMehndiVenue").textContent = CONFIG.haldiMehndiVenue;
+    document.getElementById("haldiMehndiMapsBtn").href = CONFIG.haldiMehndiMapsUrl;
 
     // Live Countdown
     const targetTime = new Date(CONFIG.countdownTarget).getTime();
