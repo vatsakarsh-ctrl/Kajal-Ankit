@@ -5,80 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kajal &amp; Ankit — Wedding Invitation</title>
 
-  <!-- Fixed WhatsApp / Social Link Preview (Open Graph) -->
-  <meta property="og:title" content="Kajal & Ankit — Wedding Invitation" />
-  <meta property="og:description" content="Join us to celebrate! 22 Jan Menhdi • 23 Jan Haldi • 24 Jan Shadi. Watch the invite, get directions & save the date." />
+  <!-- WhatsApp / Social Link Preview (Open Graph) -->
+  <meta property="og:title" content="Kajal &amp; Ankit — Wedding Invitation" />
+  <meta property="og:description" content="Join us for Mehndi (Jan 22), Haldi (Jan 23), and Wedding (Jan 24, 2027) at Bikrampur &amp; Veena Palace Beena Vivah, Begusarai!" />
   <meta property="og:url" content="https://vatsakarsh-ctrl.github.io/Kajal-Ankit/" />
-  <meta property="og:type" content="website" />
   <meta property="og:image" content="https://vatsakarsh-ctrl.github.io/Kajal-Ankit/cover.jpg" />
-  <meta property="og:image:secure_url" content="https://vatsakarsh-ctrl.github.io/Kajal-Ankit/cover.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:width" content="900" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:type" content="website" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --gold-bg: #f6e7b8;
-      --gold-deep: #d4af37;
-      --maroon: #6e1423;
-      --maroon-dark: #4f0d18;
-      --card-bg: #fffaf0;
-      --text-main: #2d1418;
-      --text-muted: #6b4b50;
-      --border-gold: #dfc06a;
+      --bg: #d4af37;
+      --surface: #f7e49c;
+      --surface-elevated: #eed174;
+      --primary: #5e0d18;
+      --primary-dark: #420710;
+      --text: #2c070c;
+      --muted: #5a2229;
+      --border: rgba(94, 13, 24, 0.32);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(160deg, #fbf0cf 0%, #f1d98c 45%, #e6c366 100%);
-      color: var(--text-main);
+      background: linear-gradient(160deg, #f3da84 0%, #d4af37 48%, #b88924 100%);
+      color: var(--text);
       display: flex;
       justify-content: center;
+      padding: 16px 14px 48px;
       min-height: 100vh;
-      padding: 20px 14px 48px;
     }
 
     .card {
       width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
+      max-width: 430px;
+      background: linear-gradient(180deg, #fbf0be 0%, #f1d67e 100%);
       border-radius: 24px;
-      border: 2px solid var(--gold-deep);
-      box-shadow: 0 20px 45px rgba(79, 13, 24, 0.18);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 20px 50px rgba(74, 48, 8, 0.28);
       overflow: hidden;
     }
 
-    .header {
-      text-align: center;
-      padding: 28px 20px 18px;
-      background: linear-gradient(180deg, rgba(110, 20, 35, 0.05) 0%, transparent 100%);
+    .cover-banner {
+      width: 100%;
+      display: block;
+      max-height: 360px;
+      object-fit: cover;
+      border-bottom: 1.5px solid var(--border);
     }
 
+    .hero-header {
+      text-align: center;
+      padding: 24px 20px 16px;
+    }
     .eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 3px;
+      font-size: 0.7rem;
+      letter-spacing: 2.8px;
       text-transform: uppercase;
-      color: var(--maroon);
+      color: var(--primary);
       font-weight: 600;
       margin-bottom: 6px;
     }
-
     h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.6rem;
+      font-size: 2.45rem;
       font-weight: 700;
       line-height: 1.1;
-      color: var(--maroon);
+      color: var(--primary);
     }
 
     .video-box {
@@ -87,11 +87,10 @@
       margin: 0 auto;
       border-radius: 16px;
       overflow: hidden;
-      background: #14080a;
-      border: 1.5px solid var(--border-gold);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      background: #1a0608;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 24px rgba(74, 48, 8, 0.25);
     }
-
     video {
       width: 100%;
       display: block;
@@ -103,70 +102,98 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      padding: 18px 20px 6px;
+      padding: 18px 22px 6px;
       text-align: center;
     }
-
     .time-box {
-      background: linear-gradient(180deg, #fff5d9 0%, #f5e2a8 100%);
-      border: 1px solid var(--border-gold);
+      background: rgba(255, 248, 220, 0.65);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 4px;
     }
-
     .time-num {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.45rem;
       font-weight: 700;
-      color: var(--maroon);
+      color: var(--primary);
       line-height: 1;
     }
-
     .time-label {
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-top: 4px;
     }
 
-    .events-list {
-      padding: 18px 22px 6px;
+    .event-info {
+      text-align: center;
+      padding: 16px 24px 8px;
+    }
+    .event-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .event-venue {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .ceremonies {
+      padding: 8px 22px 4px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-
-    .event-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      background: rgba(246, 231, 184, 0.35);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 12px;
+    .ceremony-card {
+      background: rgba(255, 248, 220, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      text-align: left;
     }
-
-    .event-name {
+    .ceremony-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--maroon);
+      color: var(--primary);
+      line-height: 1.15;
     }
-
-    .event-date {
-      font-size: 0.85rem;
+    .ceremony-meta {
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--primary-dark);
+      margin-top: 3px;
+    }
+    .ceremony-venue {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .ceremony-link {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .ceremony-link:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
     .actions {
-      padding: 18px 22px 26px;
+      padding: 16px 22px 26px;
       display: flex;
       flex-direction: column;
       gap: 11px;
     }
-
     .btn {
       display: flex;
       align-items: center;
@@ -181,56 +208,47 @@
       cursor: pointer;
       border: none;
       font-family: inherit;
-      transition: transform 0.18s ease, background 0.18s ease;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
+    .btn:active { transform: scale(0.98); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
-      color: #fff6e0;
-      border: 1px solid var(--gold-deep);
+      background: linear-gradient(135deg, #751220, var(--primary));
+      color: #fff6db;
+      box-shadow: 0 6px 18px rgba(94, 13, 24, 0.28);
     }
-
     .btn-primary:hover {
-      filter: brightness(1.08);
+      background: linear-gradient(135deg, #871626, var(--primary-dark));
     }
-
     .btn-secondary {
-      background: #fff8e6;
-      color: var(--maroon);
-      border: 1.5px solid var(--border-gold);
+      background: rgba(255, 248, 220, 0.72);
+      color: var(--primary);
+      border: 1.5px solid var(--border);
     }
-
     .btn-secondary:hover {
-      background: #faeec9;
-    }
-
-    footer {
-      text-align: center;
-      padding: 0 20px 22px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      border-color: var(--primary);
+      background: rgba(255, 248, 220, 0.95);
     }
   </style>
 </head>
 <body>
 
   <main class="card">
-    <div class="header">
-      <p class="eyebrow">Save The Dates</p>
-      <h1>Kajal &amp; Ankit</h1>
+    <!-- Cover Image -->
+    <img src="cover.jpg" alt="Kajal &amp; Ankit Wedding Invitation Cover" class="cover-banner" onerror="this.style.display='none'" />
+
+    <div class="hero-header">
+      <p class="eyebrow">Wedding Invitation</p>
+      <h1 id="coupleTitle">Kajal &amp; Ankit</h1>
     </div>
 
+    <!-- Video Invite -->
     <div class="video-box">
-      <video controls playsinline preload="metadata" poster="https://vatsakarsh-ctrl.github.io/Kajal-Ankit/cover.jpg">
+      <video id="inviteVideo" controls playsinline preload="metadata" poster="cover.jpg">
         <source src="invite.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
       </video>
     </div>
 
+    <!-- Live Countdown -->
     <div class="countdown" id="countdown">
       <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">Days</div></div>
       <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">Hrs</div></div>
@@ -238,48 +256,74 @@
       <div class="time-box"><div class="time-num" id="secs">00</div><div class="time-label">Secs</div></div>
     </div>
 
-    <div class="events-list">
-      <div class="event-row">
-        <span class="event-name">Menhdi</span>
-        <span class="event-date">22nd January 2027</span>
-      </div>
-      <div class="event-row">
-        <span class="event-name">Haldi</span>
-        <span class="event-date">23rd January 2027</span>
-      </div>
-      <div class="event-row">
-        <span class="event-name">Shadi</span>
-        <span class="event-date">24th January 2027</span>
-      </div>
+    <!-- Date & Main Wedding Venue -->
+    <div class="event-info">
+      <p class="event-date" id="displayDate">Sunday, January 24, 2027</p>
+      <p class="event-venue" id="displayVenue">Veena Palace Beena Vivah, Singhaul Dih, Begusarai, Bihar 851134</p>
     </div>
 
+    <!-- Separate Venue for Mehndi & Haldi -->
+    <section class="ceremonies" aria-label="Mehndi and Haldi Venue">
+      <div class="ceremony-card">
+        <div class="ceremony-title" id="haldiMehndiTitle">Mehndi &amp; Haldi</div>
+        <div class="ceremony-meta" id="haldiMehndiDate">Friday, January 22 (Mehndi) · Saturday, January 23, 2027 (Haldi)</div>
+        <p class="ceremony-venue" id="haldiMehndiVenue">Bikrampur</p>
+        <a id="haldiMehndiMapsBtn" href="#" target="_blank" rel="noopener" class="ceremony-link">
+          📍 Open Bikrampur Venue in Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- Venue Map Options & Calendar -->
     <div class="actions">
-      <a href="https://maps.app.goo.gl/26UGHQJaRhV4nf4z6?g_st=ac" target="_blank" rel="noopener" class="btn btn-primary">
-        📍 Wedding Venue Location
+      <a id="mapsBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+        📍 Open Wedding Venue in Google Maps
       </a>
 
-      <a href="https://goo.gl/maps/sgMSYDPLewXXmrk86?g_st=ac" target="_blank" rel="noopener" class="btn btn-secondary">
-        📍 Menhdi &amp; Haldi Venue (Bikrampur)
+      <a id="haldiMehndiActionBtn" href="#" target="_blank" rel="noopener" class="btn btn-secondary">
+        📍 Open Haldi &amp; Mehndi Venue in Google Maps
       </a>
 
       <button type="button" id="smartCalendarBtn" class="btn btn-secondary">
         🗓️ Save to Phone Calendar
       </button>
     </div>
-
-    <footer>We look forward to celebrating with you</footer>
   </main>
 
   <script>
     const CONFIG = {
+      coupleNames: "Kajal & Ankit",
+      displayDate: "Sunday, January 24, 2027",
+      displayVenue: "Veena Palace Beena Vivah, Singhaul Dih, Begusarai, Bihar 851134",
       countdownTarget: "2027-01-24T00:00:00",
-      eventTitle: "Kajal & Ankit's Wedding (Shadi)",
-      startDate: "20270124",
-      endDate: "20270125",
-      venueAddress: "Bikrampur",
-      description: "Save The Dates — 22nd Jan Menhdi | 23rd Jan Haldi | 24th Jan Shadi. Wedding Map: https://maps.app.goo.gl/26UGHQJaRhV4nf4z6?g_st=ac"
+      eventTitle: "Kajal & Ankit's Wedding",
+      startDateAllDay: "20270124",
+      endDateAllDay: "20270125",
+      venueAddress: "Veena Palace Beena Vivah, Singhaul Dih, Begusarai, Bihar 851134",
+      googleMapsUrl: "https://maps.app.goo.gl/26UGHQJaRhV4nf4z6?g_st=ac",
+
+      // Separate Mehndi & Haldi Venue Configuration
+      haldiMehndiTitle: "Mehndi & Haldi",
+      haldiMehndiDate: "Friday, January 22 (Mehndi) · Saturday, January 23, 2027 (Haldi)",
+      haldiMehndiVenue: "Bikrampur",
+      haldiMehndiMapsUrl: "https://goo.gl/maps/sgMSYDPLewXXmrk86?g_st=ac",
+
+      description: "We joyfully invite you to celebrate Kajal & Ankit's wedding! Mehndi (Jan 22) & Haldi (Jan 23) at Bikrampur (https://goo.gl/maps/sgMSYDPLewXXmrk86?g_st=ac); Wedding (Jan 24) at Veena Palace Beena Vivah (https://maps.app.goo.gl/26UGHQJaRhV4nf4z6?g_st=ac)."
     };
 
+    document.title = `${CONFIG.coupleNames} — Wedding Invitation`;
+    document.getElementById("coupleTitle").textContent = CONFIG.coupleNames;
+    document.getElementById("displayDate").textContent = CONFIG.displayDate;
+    document.getElementById("displayVenue").textContent = CONFIG.displayVenue;
+    document.getElementById("mapsBtn").href = CONFIG.googleMapsUrl;
+
+    document.getElementById("haldiMehndiTitle").textContent = CONFIG.haldiMehndiTitle;
+    document.getElementById("haldiMehndiDate").textContent = CONFIG.haldiMehndiDate;
+    document.getElementById("haldiMehndiVenue").textContent = CONFIG.haldiMehndiVenue;
+    document.getElementById("haldiMehndiMapsBtn").href = CONFIG.haldiMehndiMapsUrl;
+    document.getElementById("haldiMehndiActionBtn").href = CONFIG.haldiMehndiMapsUrl;
+
+    // Live Countdown
     const targetTime = new Date(CONFIG.countdownTarget).getTime();
     setInterval(() => {
       const diff = Math.max(0, targetTime - Date.now());
@@ -289,16 +333,16 @@
       document.getElementById("secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
     }, 1000);
 
+    // Smart All-Day Calendar Handler (iOS/Mac vs Android/Web)
     document.getElementById("smartCalendarBtn").addEventListener("click", () => {
       const isApple = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
       if (isApple) {
         const ics = [
           "BEGIN:VCALENDAR",
           "VERSION:2.0",
-          "PRODID:-//Kajal and Ankit Wedding//EN",
           "BEGIN:VEVENT",
-          `DTSTART;VALUE=DATE:${CONFIG.startDate}`,
-          `DTEND;VALUE=DATE:${CONFIG.endDate}`,
+          `DTSTART;VALUE=DATE:${CONFIG.startDateAllDay}`,
+          `DTEND;VALUE=DATE:${CONFIG.endDateAllDay}`,
           `SUMMARY:${CONFIG.eventTitle}`,
           `DESCRIPTION:${CONFIG.description}`,
           `LOCATION:${CONFIG.venueAddress}`,
@@ -314,7 +358,7 @@
         const url = new URL("https://calendar.google.com/calendar/render");
         url.searchParams.set("action", "TEMPLATE");
         url.searchParams.set("text", CONFIG.eventTitle);
-        url.searchParams.set("dates", `${CONFIG.startDate}/${CONFIG.endDate}`);
+        url.searchParams.set("dates", `${CONFIG.startDateAllDay}/${CONFIG.endDateAllDay}`);
         url.searchParams.set("details", CONFIG.description);
         url.searchParams.set("location", CONFIG.venueAddress);
         window.open(url.toString(), "_blank");
